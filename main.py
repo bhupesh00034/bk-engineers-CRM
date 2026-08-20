@@ -3,7 +3,7 @@ import requests
 from flask import Flask, request, jsonify
 import google.generativeai as genai
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 # Environment variables from Render
 VERIFY_TOKEN = os.getenv("VERIFY_TOKEN", "bk_engineers_secret_123")
@@ -60,5 +60,5 @@ def webhook():
         
     return jsonify({"status": "success"}), 200
 
-if _name_ == '_main_':
+if __name__ == '__main__':
     app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
